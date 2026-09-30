@@ -67,6 +67,12 @@ Route::middleware('auth.login')->prefix('admin')->name('admin.')->group(function
     Route::livewire('/dashboard', 'pages::dashboard')
         ->name('dashboard');
 
+    Route::prefix('master')->name('master.')->group(function () {
+        Route::livewire('/', 'pages::master.index')
+            ->middleware('permission:master.index')
+            ->name('index');
+     });
+
     // group prefix permission
     Route::prefix('permission')->name('permission.')->group(function () {
         Route::livewire('/', 'pages::permission.index')
