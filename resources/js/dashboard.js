@@ -15,7 +15,7 @@ function setThemeIcons(isDark) {
 function toggleTheme() {
     const isDark = document.documentElement.classList.toggle("dark");
     try {
-        localStorage.setItem("anchor-hr-theme", isDark ? "dark" : "light");
+        localStorage.setItem("inspection-report-theme", isDark ? "dark" : "light");
     } catch (e) {
         console.error("Failed to save theme preference:", e);
     }
@@ -46,7 +46,7 @@ function bindActionButtons() {
 // Initialize theme on page load
 function initTheme() {
     try {
-        const savedTheme = localStorage.getItem("anchor-hr-theme");
+        const savedTheme = localStorage.getItem("inspection-report-theme");
         if (savedTheme === "dark") {
             document.documentElement.classList.add("dark");
         }
@@ -66,7 +66,7 @@ function toggleSidebar() {
 
     try {
         localStorage.setItem(
-            "anchor-hr-sidebar",
+            "inspection-report-sidebar",
             collapsed ? "collapsed" : "expanded",
         );
 
@@ -87,7 +87,7 @@ function toggleSidebar() {
 // Initialize sidebar state on page load
 function initSidebar() {
     try {
-        if (localStorage.getItem("anchor-hr-sidebar") === "collapsed") {
+        if (localStorage.getItem("inspection-report-sidebar") === "collapsed") {
             const sidebar = document.getElementById("sidebar");
             if (sidebar) {
                 sidebar.classList.add("collapsed");

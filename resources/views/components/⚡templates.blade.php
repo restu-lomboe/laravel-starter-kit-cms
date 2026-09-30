@@ -13,7 +13,7 @@ new class extends Component {
         <div class="flex items-start justify-between gap-4 mb-2">
             <div>
                 <h1 class="font-display text-2xl font-medium tracking-tight text-ink">Form components</h1>
-                <p class="mt-1 text-sm text-mist">Reference sheet for every input used across Anchor HR</p>
+                <p class="mt-1 text-sm text-mist">Reference sheet for every input used across Inspection Report</p>
             </div>
         </div>
 

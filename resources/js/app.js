@@ -7,14 +7,14 @@ window.Passkeys = Passkeys;
 
 // Listen for Livewire page transitions
 document.addEventListener("livewire:navigating", () => {
-    const isDark = localStorage.getItem("anchor-hr-theme") === "dark";
+    const isDark = localStorage.getItem("inspection-report-theme") === "dark";
     if (isDark) {
         document.documentElement.classList.add("dark");
     }
 });
 
 document.addEventListener("livewire:navigated", () => {
-    const isDark = localStorage.getItem("anchor-hr-theme") === "dark";
+    const isDark = localStorage.getItem("inspection-report-theme") === "dark";
     if (isDark) {
         document.documentElement.classList.add("dark");
     }

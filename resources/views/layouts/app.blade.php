@@ -18,7 +18,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <script>
-        if (localStorage.getItem('anchor-hr-theme') === 'dark') {
+        if (localStorage.getItem('inspection-report-theme') === 'dark') {
             document.documentElement.classList.add('dark');
         }
     </script>
@@ -31,10 +31,10 @@
 <body class="min-h-screen font-sans text-paper antialiased"
     x-cloak
     x-data="{
-        darkMode: localStorage.getItem('anchor-hr-theme') === 'dark',
+        darkMode: localStorage.getItem('inspection-report-theme') === 'dark',
         toggleDarkMode() {
             this.darkMode = !this.darkMode;
-            localStorage.setItem('anchor-hr-theme', this.darkMode ? 'dark' : 'light');
+            localStorage.setItem('inspection-report-theme', this.darkMode ? 'dark' : 'light');
             document.documentElement.classList.toggle('dark');
         }
     }">

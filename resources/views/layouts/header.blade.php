@@ -17,7 +17,7 @@
             </button>
 
             <div class="flex items-center gap-2.5">
-                <span class="font-display text-lg font-medium tracking-tight dark:text-white">Anchor HR</span>
+                <span class="font-display text-lg font-medium tracking-tight dark:text-white">Inspection Report</span>
             </div>
         </div>
     </div>

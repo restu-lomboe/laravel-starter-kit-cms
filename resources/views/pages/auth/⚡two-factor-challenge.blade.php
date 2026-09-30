@@ -101,12 +101,12 @@ new class extends Component {
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <span
-                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-on-amber font-display font-semibold text-lg">A</span>
-                        <span class="font-display text-lg font-medium tracking-tight dark:text-white">Anchor HR</span>
+                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-on-amber font-display font-semibold text-lg">I</span>
+                        <span class="font-display text-lg font-medium tracking-tight dark:text-white">Inspection Report</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span
-                            class="hidden sm:inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-mono text-mist">HRMS
+                            class="hidden sm:inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-mono text-mist">Inspection
                             Portal</span>
                         <button id="theme-toggle" type="button" data-action="toggleTheme" aria-label="Toggle dark mode"
                             class="inline-flex size-7 items-center justify-center rounded-full border border-line text-mist hover:text-ink hover:border-mist transition">
@@ -196,7 +196,7 @@ new class extends Component {
             <!-- Footer -->
             <div class="mx-auto w-full max-w-sm">
                 <p class="text-center text-xs text-mist">
-                    Access is provisioned by your HR administrator. Trouble signing in?
+                    Access is provisioned by your system administrator. Trouble signing in?
                     <a href="#" class="text-amber-deep hover:text-ink transition">Contact IT support</a>
                 </p>
             </div>
@@ -225,24 +225,24 @@ new class extends Component {
                     <div class="w-40 shrink-0 border-r border-line bg-surface px-3 py-4">
                         <div class="flex items-center gap-1.5 px-1 mb-4">
                             <span
-                                class="flex h-5 w-5 items-center justify-center rounded bg-amber text-on-amber font-display font-semibold text-[10px]">A</span>
-                            <span class="font-display text-xs font-medium dark:text-white">Anchor HR</span>
+                                class="flex h-5 w-5 items-center justify-center rounded bg-amber text-on-amber font-display font-semibold text-[10px]">I</span>
+                            <span class="font-display text-xs font-medium dark:text-white">Inspection Report</span>
                         </div>
                         <nav class="space-y-0.5 text-xs text-mist">
-                            <div class="rounded-md bg-surface-2 px-2.5 py-1.5 text-ink font-medium">Overview</div>
-                            <div class="px-2.5 py-1.5">Employees</div>
-                            <div class="px-2.5 py-1.5">Attendance</div>
-                            <div class="px-2.5 py-1.5">Payroll</div>
+                            <div class="rounded-md bg-surface-2 px-2.5 py-1.5 text-ink font-medium">Dashboard</div>
+                            <div class="px-2.5 py-1.5">Equipment</div>
+                            <div class="px-2.5 py-1.5">Inspections</div>
                             <div class="px-2.5 py-1.5">Reports</div>
+                            <div class="px-2.5 py-1.5">Master Data</div>
                             <div class="pt-3 pb-1 px-2.5 text-[10px] uppercase tracking-wide text-mist/60">Other</div>
-                            <div class="px-2.5 py-1.5">Company settings</div>
+                            <div class="px-2.5 py-1.5">System settings</div>
                         </nav>
                     </div>
 
                     <!-- main -->
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-1.5 border-b border-line px-4 py-3 text-xs text-mist">
-                            <span>Overview</span><span>/</span><span class="text-ink">Northwind Co.</span>
+                            <span>Dashboard</span><span>/</span><span class="text-ink">Plant Site A</span>
                         </div>
 
                         <div class="px-4 py-4 border-b border-line">
@@ -252,7 +252,7 @@ new class extends Component {
                             </div>
                             <div class="flex items-end justify-between">
                                 <div>
-                                    <p class="text-[10px] text-mist mb-0.5">Active headcount</p>
+                                    <p class="text-[10px] text-mist mb-0.5">Total equipment</p>
                                     <p class="font-display text-2xl dark:text-white">1,248</p>
                                 </div>
                                 <svg width="90" height="28" viewBox="0 0 90 28" fill="none">
@@ -264,14 +264,14 @@ new class extends Component {
                         </div>
 
                         <div class="px-4 py-3">
-                            <p class="text-[10px] text-mist mb-2">Today's attendance</p>
+                            <p class="text-[10px] text-mist mb-2">Recent inspections</p>
                             <ul class="font-mono text-[10.5px] text-mist space-y-1.5">
-                                <li class="border-l-2 border-amber pl-2 text-ink">09:02 · Amara Osei checked in</li>
-                                <li class="border-l-2 border-amber pl-2 text-ink">09:05 · Levi Nakamura checked in
+                                <li class="border-l-2 border-amber pl-2 text-ink">09:02 · PV-101 inspected</li>
+                                <li class="border-l-2 border-amber pl-2 text-ink">09:05 · EX-204 inspected
                                 </li>
-                                <li class="border-l-2 border-line pl-2">09:10 · Priya Chandra on leave</li>
-                                <li class="border-l-2 border-amber pl-2 text-ink">09:14 · Dario Conti checked in</li>
-                                <li class="border-l-2 border-line pl-2">09:20 · Elena Vasquez pending</li>
+                                <li class="border-l-2 border-line pl-2">09:10 · TK-310 due for inspection</li>
+                                <li class="border-l-2 border-amber pl-2 text-ink">09:14 · PM-042 inspected</li>
+                                <li class="border-l-2 border-line pl-2">09:20 · HX-118 pending review</li>
                             </ul>
                         </div>
                     </div>

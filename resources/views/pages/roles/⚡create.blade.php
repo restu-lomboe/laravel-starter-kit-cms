@@ -10,6 +10,7 @@ new class extends Component {
     public string $name = '';
     public string $guard_name = 'web';
     public array $selectedPermissions = [];
+    public string $permissionSearch = '';
 
     #[Computed]
     public function permissions()
@@ -17,12 +18,7 @@ new class extends Component {
         $user = auth()->user();
 
         if ($user->isSuperAdmin()) {
-            return Permission::query()
-                ->forAuthUserCompany()
-                ->orderBy('page')
-                ->orderBy('feature')
-                ->orderBy('level')
-                ->get();
+            return Permission::query()->forAuthUserCompany()->orderBy('page')->orderBy('feature')->orderBy('level')->get();
         }
 
         // Tenant: only permissions that are assigned to any role of his company
@@ -33,22 +29,66 @@ new class extends Component {
             return collect();
         }
 
-        $permissionIds = \DB::table('role_has_permissions')
-            ->whereIn('role_id', $companyRoleIds)
-            ->pluck('permission_id')
-            ->unique()
-            ->toArray();
+        $permissionIds = \DB::table('role_has_permissions')->whereIn('role_id', $companyRoleIds)->pluck('permission_id')->unique()->toArray();
 
         if (empty($permissionIds)) {
             return collect();
         }
 
-        return Permission::whereIn('id', $permissionIds)
-            ->where('company_id', $user->company_id)
-            ->orderBy('page')
-            ->orderBy('feature')
-            ->orderBy('level')
-            ->get();
+        return Permission::whereIn('id', $permissionIds)->where('company_id', $user->company_id)->orderBy('page')->orderBy('feature')->orderBy('level')->get();
+    }
+
+    #[Computed]
+    public function filteredPermissions()
+    {
+        $query = trim($this->permissionSearch);
+
+        if ($query === '') {
+            return $this->permissions;
+        }
+
+        return $this->permissions
+            ->filter(function ($permission) use ($query) {
+                return str_contains(strtolower($permission->name . ' ' . $permission->page . ' ' . $permission->feature . ' ' . $permission->level), strtolower($query));
+            })
+            ->values();
+    }
+
+    public function togglePage(string $page): void
+    {
+        $key = $page ?? '';
+
+        $pageIds = $this->permissions->filter(fn($permission) => ($permission->page ?? '') === $key)->pluck('id')->map(fn($id) => (int) $id)->all();
+
+        $this->toggleIds($pageIds);
+    }
+
+    public function toggleIds(array $ids): void
+    {
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+
+        if (empty($ids)) {
+            return;
+        }
+
+        $selected = array_map('intval', $this->selectedPermissions);
+
+        if (empty(array_diff($ids, $selected))) {
+            $this->selectedPermissions = array_values(array_diff($selected, $ids));
+        } else {
+            $this->selectedPermissions = array_values(array_unique(array_merge($selected, $ids)));
+        }
+    }
+
+    public function selectAllVisible(): void
+    {
+        $visibleIds = $this->filteredPermissions->pluck('id')->map(fn($id) => (int) $id)->all();
+        $this->selectedPermissions = array_values(array_unique(array_merge(array_map('intval', $this->selectedPermissions), $visibleIds)));
+    }
+
+    public function clearSelection(): void
+    {
+        $this->selectedPermissions = [];
     }
 
     public function save(): void
@@ -57,13 +97,13 @@ new class extends Component {
         $companyId = $user->isSuperAdmin() ? null : $user->company_id;
 
         $this->validate([
-            'name' => ['required', 'string', 'max:255', Rule::unique('roles', 'name')->where(fn ($query) => $query->where('guard_name', $this->guard_name)->where('company_id', $companyId))],
+            'name' => ['required', 'string', 'max:255', Rule::unique('roles', 'name')->where(fn($query) => $query->where('guard_name', $this->guard_name)->where('company_id', $companyId))],
             'guard_name' => ['required', 'string', Rule::in(array_keys(config('auth.guards')))],
             'selectedPermissions' => ['array'],
             'selectedPermissions.*' => ['integer', 'exists:permissions,id'],
         ]);
 
-        if (! empty($this->selectedPermissions)) {
+        if (!empty($this->selectedPermissions)) {
             if ($user->isSuperAdmin()) {
                 $allowed = Permission::where('company_id', $companyId)->whereIn('id', $this->selectedPermissions)->pluck('id')->toArray();
             } else {
@@ -92,10 +132,9 @@ new class extends Component {
 
             session()->flash('success', 'Role created successfully.');
             $this->redirectRoute('admin.roles.index');
-
         } catch (\Throwable $th) {
             \DB::rollBack();
-            session()->flash('error', 'Failed to create role. '.$th->getMessage());
+            session()->flash('error', 'Failed to create role. ' . $th->getMessage());
         }
     }
 };
@@ -148,11 +187,17 @@ new class extends Component {
                 </div>
 
                 <div class="border-t border-line pt-5">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <p class="text-sm font-semibold text-ink">Permissions</p>
-                        <span class="text-xs text-mist font-mono">{{ count($this->selectedPermissions) }} selected</span>
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-1.5">
+                        <div>
+                            <p class="text-sm font-semibold text-ink">Permissions</p>
+                            <p class="text-xs text-mist mt-0.5">Select the permissions this role will have</p>
+                        </div>
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-mist font-mono">
+                            <i class="fa-solid fa-key text-[10px] text-amber-deep"></i>
+                            {{ count($this->selectedPermissions) }} of {{ $this->permissions->count() }} selected
+                        </span>
                     </div>
-                    <p class="text-xs text-mist mb-4">Select the permissions this role will have</p>
 
                     @error('selectedPermissions')
                         <p class="mb-3 text-xs flex items-center gap-1" style="color:#ef4444;">
@@ -161,65 +206,152 @@ new class extends Component {
                         </p>
                     @enderror
 
-                    <div class="space-y-2 py-4 px-6 rounded-xl border border-line max-h-80 overflow-y-auto overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:w-3 [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-amber/80 dark:[&::-webkit-scrollbar-track]:bg-neutral-700 dark:[&::-webkit-scrollbar-thumb]:bg-amber/80 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-white dark:[&::-webkit-scrollbar-thumb]:border-neutral-700">
-                         @forelse ($this->permissions->groupBy('page') as $page => $pagePermissions)
-                            <div class="mb-4">
-                                <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">{{ $page ?? 'General' }}
-                                </h3>
-                                <div class="ml-4 space-y-2">
-                                    @foreach ($pagePermissions->groupBy('feature') as $feature => $featurePermissions)
-                                        <div>
-                                            <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
-                                                {{ $feature ?? 'No Feature' }}</p>
-                                            <div class="ml-4 space-y-1">
-                                                @foreach ($featurePermissions as $permission)
-                                                    <label class="flex items-center cursor-pointer">
-                                                        <input type="checkbox" wire:model="selectedPermissions"
-                                                            value="{{ $permission->id }}"
-                                                            {{ in_array($permission->id, $this->selectedPermissions) ? 'checked' : '' }}
-                                                            class="w-4 h-4 text-blue-600 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700">
-                                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                                                            {{ $permission->name }} <span
-                                                                class="text-xs text-gray-500">({{ $permission->level }})</span>
-                                                        </span>
-                                                    </label>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @empty
-                            <div class="max-w-sm w-full min-h-75 flex flex-col justify-center mx-auto px-6 py-4">
+                    <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-1">
+                            <i
+                                class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-mist text-xs"></i>
+                            <input type="text" wire:model.live.debounce.200ms="permissionSearch"
+                                placeholder="Search by name, page, feature, or level…"
+                                class="w-full rounded-lg border border-line bg-surface pl-9 pr-9 py-2 text-sm text-ink placeholder-mist/60 outline-none focus:border-amber focus:ring-1 focus:ring-amber transition" />
+                            @if ($permissionSearch !== '')
+                                <button type="button" wire:click="$set('permissionSearch', '')"
+                                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-mist hover:text-ink transition"
+                                    aria-label="Clear search">
+                                    <i class="fa-solid fa-xmark text-xs"></i>
+                                </button>
+                            @endif
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" wire:click="selectAllVisible"
+                                class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-ink hover:border-amber hover:text-amber-deep transition">
+                                <i class="fa-solid fa-check-double text-[10px]"></i>
+                                Select visible
+                            </button>
+                            <button type="button" wire:click="clearSelection"
+                                class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-mist hover:border-mist hover:text-ink transition">
+                                <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mt-3 space-y-3 rounded-xl border border-line bg-surface p-3 sm:p-4 max-h-96 overflow-y-auto [&::-webkit-scrollbar]:w-3 [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-amber/80 dark:[&::-webkit-scrollbar-track]:bg-neutral-700 dark:[&::-webkit-scrollbar-thumb]:bg-amber/80 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-white dark:[&::-webkit-scrollbar-thumb]:border-neutral-700">
+                        @if ($this->permissions->isEmpty())
+                            <div
+                                class="max-w-sm w-full min-h-75 flex flex-col justify-center mx-auto px-6 py-8 text-center">
                                 <div
-                                    class="flex justify-center items-center size-11 bg-gray-100 rounded-lg dark:bg-neutral-800">
-                                    <svg class="shrink-0 size-6 text-gray-600 dark:text-neutral-400"
-                                        xmlns="http://www.w3.org/2000/svg" width="2048" height="2048"
-                                        viewBox="0 0 2048 2048">
-                                        <path fill="currentColor"
-                                            d="M2048 1573v475h-512v-256h-256v-256h-256v-207q-74 39-155 59t-165 20q-97 0-187-25t-168-71t-142-110t-111-143t-71-168T0 704q0-97 25-187t71-168t110-142T349 96t168-71T704 0q97 0 187 25t168 71t142 110t111 143t71 168t25 187q0 51-8 101t-23 98zm-128 54l-690-690q22-57 36-114t14-119q0-119-45-224t-124-183t-183-123t-224-46q-119 0-224 45T297 297T174 480t-46 224q0 119 45 224t124 183t183 123t224 46q97 0 190-33t169-95h89v256h256v256h256v256h256zM512 384q27 0 50 10t40 27t28 41t10 50q0 27-10 50t-27 40t-41 28t-50 10q-27 0-50-10t-40-27t-28-41t-10-50q0-27 10-50t27-40t41-28t50-10" />
-                                    </svg>
+                                    class="flex justify-center items-center size-11 bg-card border border-line rounded-xl mx-auto">
+                                    <i class="fa-solid fa-key text-mist"></i>
                                 </div>
 
-                                <h2 class="mt-5 font-semibold text-gray-800 dark:text-white">
+                                <h2 class="mt-4 font-semibold text-ink">
                                     No Permissions Available
                                 </h2>
-                                <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                                <p class="mt-1.5 text-sm text-mist">
                                     Create a new permission to get started
                                 </p>
 
-                                <div class="mt-5 flex flex-col sm:flex-row gap-2">
+                                <div class="mt-4 flex justify-center">
                                     @can('permission.create')
                                         <a href="{{ route('admin.permission.create') }}" wire:navigate
-                                            class="mt-2 inline-flex items-center gap-2 text-xs text-amber-deep hover:text-ink transition">
+                                            class="inline-flex items-center gap-2 text-xs text-amber-deep hover:text-ink transition">
                                             <i class="fa-solid fa-plus text-[10px]"></i>
                                             Create the first permission
                                         </a>
                                     @endcan
                                 </div>
                             </div>
-                        @endforelse
+                        @elseif ($this->filteredPermissions->isEmpty())
+                            <div class="mx-auto max-w-sm px-6 py-8 text-center">
+                                <div
+                                    class="flex justify-center items-center size-11 bg-card border border-line rounded-xl mx-auto">
+                                    <i class="fa-solid fa-magnifying-glass text-mist"></i>
+                                </div>
+                                <h2 class="mt-4 font-semibold text-ink">No matching permissions</h2>
+                                <p class="mt-1.5 text-sm text-mist">No permissions match “{{ $permissionSearch }}”. Try
+                                    another keyword.</p>
+                                <button type="button" wire:click="$set('permissionSearch', '')"
+                                    class="mt-4 inline-flex items-center gap-2 text-xs text-amber-deep hover:text-ink transition">
+                                    <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                                    Clear search
+                                </button>
+                            </div>
+                        @else
+                            @foreach ($this->filteredPermissions->groupBy('page') as $page => $pagePermissions)
+                                @php
+                                    $pageIds = $pagePermissions->pluck('id')->map(fn($id) => (int) $id)->all();
+                                    $selectedIds = array_map('intval', $this->selectedPermissions);
+                                    $pageSelected = count(array_intersect($pageIds, $selectedIds));
+                                    $pageAllSelected = $pageSelected === count($pageIds);
+                                @endphp
+                                <div wire:key="perm-page-{{ md5($page ?? 'general') }}" class="rounded-xl border border-line bg-card overflow-hidden">
+                                    <div
+                                        class="flex items-center justify-between gap-3 px-4 py-3 border-b border-line bg-surface/60">
+                                        <div class="flex min-w-0 items-center gap-2.5">
+                                            <span
+                                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep">
+                                                <i class="fa-solid fa-folder-tree text-xs"></i>
+                                            </span>
+                                            <div class="min-w-0">
+                                                <h3 class="truncate text-sm font-semibold text-ink">
+                                                    {{ $page ?? 'General' }}</h3>
+                                                <p class="text-[11px] text-mist font-mono">
+                                                    {{ $pageSelected }}/{{ count($pageIds) }} selected</p>
+                                            </div>
+                                        </div>
+                                        <button type="button" wire:click="toggleIds({{ Js::from($pageIds) }})"
+                                            class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition {{ $pageAllSelected ? 'border-amber bg-amber/10 text-amber-deep' : 'border-line text-mist hover:border-amber hover:text-amber-deep' }}">
+                                            <i
+                                                class="fa-solid {{ $pageAllSelected ? 'fa-square-check' : 'fa-square-plus' }} text-[10px]"></i>
+                                            {{ $pageAllSelected ? 'Deselect' : 'Select all' }}
+                                        </button>
+                                    </div>
+                                    <div wire:loading.class="blur-xs"
+                                        wire:target="toggleIds({{ Js::from($pageIds) }}), selectAllVisible, clearSelection"
+                                        class="space-y-4 px-4 py-3">
+                                        @foreach ($pagePermissions->groupBy('feature') as $feature => $featurePermissions)
+                                            <div>
+                                                <p
+                                                    class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-mist">
+                                                    {{ $feature ?? 'No Feature' }}
+                                                </p>
+                                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                    @foreach ($featurePermissions as $permission)
+                                                        <label wire:key="perm-{{ $permission->id }}"
+                                                            class="group flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition {{ in_array($permission->id, $this->selectedPermissions) ? 'border-amber bg-amber/10' : 'border-line bg-surface hover:border-amber/60' }}">
+                                                            <input type="checkbox" wire:model.live="selectedPermissions"
+                                                                value="{{ $permission->id }}"
+                                                                class="h-4 w-4 shrink-0 rounded border-line accent-amber mt-1" />
+                                                            <span class="min-w-0 flex-1">
+                                                                <span
+                                                                    class="block truncate text-[13px] font-medium text-ink flex items-center gap-1">
+                                                                    {{ $permission->name }}
+                                                                    <span
+                                                                        class="block text-[11px] text-mist font-mono">
+                                                                        ({{ $permission->level }})
+                                                                    </span>
+                                                                </span>
+                                                                <span class="block text-[11px] text-mist font-mono">
+                                                                    {{ $permission->description }}
+                                                                </span>
+                                                            </span>
+                                                            @if (in_array($permission->id, $this->selectedPermissions))
+                                                                <i
+                                                                    class="fa-solid fa-check shrink-0 text-[11px] text-amber-deep mt-1"></i>
+                                                            @endif
+                                                        </label>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
                     </div>
+                    <p class="mt-2 text-[11px] text-mist">Tip: use search to narrow the list, then “Select visible” to
+                        bulk-assign the filtered permissions.</p>
                 </div>
 
                 <div class="border-t border-line pt-5 flex items-center gap-3">

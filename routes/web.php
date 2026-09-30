@@ -1,5 +1,6 @@
 <?php
 
+use App\Exports\PermissionsTemplateExport;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Models\MagicLoginToken;
 use App\Models\User;
@@ -8,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Events\TwoFactorAuthenticationChallenged;
+use Maatwebsite\Excel\Facades\Excel;
 
 Route::livewire('/', 'pages::auth.login')->name('login');
 Route::livewire('/two-factor-challenge', 'pages::auth.two-factor-challenge')
@@ -71,13 +73,18 @@ Route::middleware('auth.login')->prefix('admin')->name('admin.')->group(function
         Route::livewire('/', 'pages::master.index')
             ->middleware('permission:master.index')
             ->name('index');
-     });
+    });
 
     // group prefix permission
     Route::prefix('permission')->name('permission.')->group(function () {
         Route::livewire('/', 'pages::permission.index')
             ->middleware('permission:permission.index')
             ->name('index');
+        Route::get('/import-template', function () {
+            abort_unless(auth()->user()->isSuperAdmin(), 403);
+
+            return Excel::download(new PermissionsTemplateExport, 'permission-import-template.xlsx');
+        })->middleware('superadmin')->name('template');
         Route::livewire('/create', 'pages::permission.create')
             ->middleware('permission:permission.create')
             ->name('create');

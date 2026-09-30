@@ -13,7 +13,7 @@ new class extends Component {
 
         <div>
             <h1 class="font-display text-2xl font-medium tracking-tight text-ink">Setup Master Data</h1>
-            <p class="mt-1 text-sm text-mist">Manage your master data efficiently.</p>
+            <p class="mt-1 text-sm text-mist">Manage inspection master data for equipment, methods, numbering, and units.</p>
         </div>
         <div class="mx-auto max-w-6xl rounded-xl border border-line bg-card overflow-hidden"
             style="box-shadow: 0 8px 24px -12px var(--card-shadow, rgba(0,0,0,.06));">
@@ -45,79 +45,13 @@ new class extends Component {
 
             <div class="p-6 sm:p-8 space-y-9">
 
-                <!-- ================= MASTER DATA ================= -->
+                <!-- ================= EQUIPMENT ================= -->
                 <section data-md-section>
                     <div class="flex items-baseline justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-ink">Master data</h2>
-                        <span class="text-xs text-mist">11 items</span>
+                        <h2 class="text-sm font-semibold text-ink">Equipment</h2>
+                        <span class="text-xs text-mist">7 items</span>
                     </div>
                     <div data-md-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-sitemap"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Department</span>
-                                <span class="block text-xs text-mist truncate">Org units and reporting lines</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-address-book"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Customer</span>
-                                <span class="block text-xs text-mist truncate">Client accounts and contacts</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-tags"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Customer segment</span>
-                                <span class="block text-xs text-mist truncate">Group customers by tier or
-                                    industry</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-truck-field"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Vendor</span>
-                                <span class="block text-xs text-mist truncate">Suppliers and service providers</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-diagram-project"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Project</span>
-                                <span class="block text-xs text-mist truncate">Track work across teams</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
 
                         <a href="#" data-md-item
                             class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
@@ -125,9 +59,8 @@ new class extends Component {
                                 class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
                                     class="fa-solid fa-layer-group"></i></span>
                             <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Project type</span>
-                                <span class="block text-xs text-mist truncate">Categories used to classify
-                                    projects</span>
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Category</span>
+                                <span class="block text-xs text-mist truncate">Group equipment by class and function</span>
                             </span>
                             <i
                                 class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
@@ -137,177 +70,10 @@ new class extends Component {
                             class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
                             <span
                                 class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-chart-pie"></i></span>
+                                    class="fa-solid fa-industry"></i></span>
                             <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Profit center</span>
-                                <span class="block text-xs text-mist truncate">Cost and revenue tracking units</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-file-lines"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Job</span>
-                                <span class="block text-xs text-mist truncate">Job codes tied to pay grades</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-briefcase"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Position</span>
-                                <span class="block text-xs text-mist truncate">Roles within a department</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-clock"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Employment type</span>
-                                <span class="block text-xs text-mist truncate">Full-time, contract, or intern</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-location-dot"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Work location</span>
-                                <span class="block text-xs text-mist truncate">Offices and remote sites</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-                    </div>
-                </section>
-
-                <!-- ================= COMPETENCY ================= -->
-                <section data-md-section class="border-t border-line pt-9">
-                    <div class="flex items-baseline justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-ink">Competency</h2>
-                        <span class="text-xs text-mist">6 items</span>
-                    </div>
-                    <div data-md-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-graduation-cap"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Education level</span>
-                                <span class="block text-xs text-mist truncate">Minimum qualification per role</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-folder-tree"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Certificate
-                                    classification</span>
-                                <span class="block text-xs text-mist truncate">Group certifications by category</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-certificate"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Certificate type</span>
-                                <span class="block text-xs text-mist truncate">Specific certifications employees can
-                                    hold</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-list-check"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Job
-                                    responsibility</span>
-                                <span class="block text-xs text-mist truncate">Duties tied to a position</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-star"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Job skill</span>
-                                <span class="block text-xs text-mist truncate">Skills required for a role</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-square-check"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Job task</span>
-                                <span class="block text-xs text-mist truncate">Task checklist for a position</span>
-                            </span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
-                        </a>
-                    </div>
-                </section>
-
-                <!-- ================= LEAVE ================= -->
-                <section data-md-section class="border-t border-line pt-9">
-                    <div class="flex items-baseline justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-ink">Leave</h2>
-                        <span class="text-xs text-mist">2 items</span>
-                    </div>
-                    <div data-md-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-
-                        <a href="#" data-md-item
-                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
-                                    class="fa-solid fa-calendar-days"></i></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Leave type</span>
-                                <span class="block text-xs text-mist truncate">Annual, sick, and other
-                                    categories</span>
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Type</span>
+                                <span class="block text-xs text-mist truncate">Vessel, tank, piping, rotating, and more</span>
                             </span>
                             <i
                                 class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
@@ -319,8 +85,194 @@ new class extends Component {
                                 class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
                                     class="fa-solid fa-sliders"></i></span>
                             <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-medium text-ink" data-md-label>Leave setting</span>
-                                <span class="block text-xs text-mist truncate">Accrual rules and approval flow</span>
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Attribute</span>
+                                <span class="block text-xs text-mist truncate">Attributes and specs per equipment</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-droplet"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Fluid Service</span>
+                                <span class="block text-xs text-mist truncate">Process fluid handled by equipment</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-border-all"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Section</span>
+                                <span class="block text-xs text-mist truncate">Inspectable sections of equipment</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-table-list"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Section Type</span>
+                                <span class="block text-xs text-mist truncate">Classify sections by type and role</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-cube"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Equipment Material</span>
+                                <span class="block text-xs text-mist truncate">Construction materials and grades</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ================= INSPECTION ================= -->
+                <section data-md-section class="border-t border-line pt-9">
+                    <div class="flex items-baseline justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-ink">Inspection</h2>
+                        <span class="text-xs text-mist">3 items</span>
+                    </div>
+                    <div data-md-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-magnifying-glass"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Inspection Method</span>
+                                <span class="block text-xs text-mist truncate">VT, UT, MT, PT, RT, and more</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-book-open"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Inspection Standard</span>
+                                <span class="block text-xs text-mist truncate">Codes and standards for inspection</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-database"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>OREDA Classification</span>
+                                <span class="block text-xs text-mist truncate">Failure data taxonomy per OREDA</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ================= NUMBERING & UNITS ================= -->
+                <section data-md-section class="border-t border-line pt-9">
+                    <div class="flex items-baseline justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-ink">Numbering &amp; Units</h2>
+                        <span class="text-xs text-mist">4 items</span>
+                    </div>
+                    <div data-md-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-hashtag"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>No. Series</span>
+                                <span class="block text-xs text-mist truncate">Number series for documents</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-list-ol"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>No. Series Line</span>
+                                <span class="block text-xs text-mist truncate">Lines and ranges per number series</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-ruler"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Unit</span>
+                                <span class="block text-xs text-mist truncate">Measurement units for inspection</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Unit Conversion</span>
+                                <span class="block text-xs text-mist truncate">Conversion factors between units</span>
+                            </span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ================= SYSTEM ================= -->
+                <section data-md-section class="border-t border-line pt-9">
+                    <div class="flex items-baseline justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-ink">System</h2>
+                        <span class="text-xs text-mist">1 item</span>
+                    </div>
+                    <div data-md-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+                        <a href="#" data-md-item
+                            class="group flex items-center gap-3 rounded-lg border border-line p-3 hover:border-amber hover:bg-surface-2 transition">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/10 text-amber-deep"><i
+                                    class="fa-solid fa-gear"></i></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-sm font-medium text-ink" data-md-label>Application Setup</span>
+                                <span class="block text-xs text-mist truncate">Global inspection app settings</span>
                             </span>
                             <i
                                 class="fa-solid fa-chevron-right text-xs text-mist group-hover:text-amber-deep group-hover:translate-x-0.5 transition-transform shrink-0"></i>
@@ -367,12 +319,12 @@ new class extends Component {
         document.getElementById('view-btn-list').classList.toggle('text-mist', view !== 'list');
 
         try {
-            localStorage.setItem('anchor-hr-md-view', view);
+            localStorage.setItem('inspection-report-md-view', view);
         } catch (e) {}
     };
 
     // Inisialisasi otomatis saat komponen pertama kali dimuat
     setTimeout(() => {
-        this.$js.setMasterDataView(localStorage.getItem('anchor-hr-md-view') || 'grid');
+        this.$js.setMasterDataView(localStorage.getItem('inspection-report-md-view') || 'grid');
     }, 100);
 </script>

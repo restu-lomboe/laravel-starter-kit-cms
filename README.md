@@ -111,7 +111,7 @@ PASSKEYS_USER_HANDLE_SECRET="${APP_KEY}"
 ### Mail
 
 - Magic Link expiry 15m, OTP 10m, Reset 60m.
-- Templates are markdown `emails/*.blade.php` with Anchor HR branding (amber `A`). Customize via `AppServiceProvider::boot` `ResetPassword::toMailUsing`.
+- Templates are markdown `emails/*.blade.php` with Inspection Report branding (amber `I`). Customize via `AppServiceProvider::boot` `ResetPassword::toMailUsing`.
 
 ## Configuration
 

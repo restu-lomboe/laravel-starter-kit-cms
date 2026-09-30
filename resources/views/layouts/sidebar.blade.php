@@ -2,10 +2,10 @@
 <aside id="sidebar" class="hidden sm:flex w-60 shrink-0 flex-col border-r border-line bg-surface transition">
     <div class="flex items-center gap-2.5 px-4 h-16 border-b border-line shrink-0">
         <span
-            class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-on-amber font-display font-semibold text-lg shrink-0">A</span>
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-on-amber font-display font-semibold text-lg shrink-0">I</span>
         <span
-            class="sidebar-wordmark font-display text-lg font-medium tracking-tight whitespace-nowrap dark:text-white">Anchor
-            HR</span>
+            class="sidebar-wordmark font-display text-lg font-medium tracking-tight whitespace-nowrap dark:text-white">Inspection
+            Report</span>
     </div>
 
     <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 text-sm">
@@ -162,25 +162,25 @@
     <div class="flex items-center justify-between gap-2.5 px-4 h-16 border-b border-line">
         <div class="flex items-center gap-2.5">
             <span
-                class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-on-amber font-display font-semibold text-lg">A</span>
-            <span class="font-display text-lg font-medium tracking-tight dark:text-white">Anchor HR</span>
+                class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-on-amber font-display font-semibold text-lg">I</span>
+            <span class="font-display text-lg font-medium tracking-tight dark:text-white">Inspection Report</span>
         </div>
         <button type="button" data-action="toggleMobileSidebar" class="text-mist hover:text-ink"><i
                 class="fa-solid fa-xmark"></i></button>
     </div>
     <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 text-sm">
         <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 bg-surface-2 text-ink font-medium"><i
-                class="fa-solid fa-gauge w-4 text-center"></i>Overview</a>
+                class="fa-solid fa-gauge w-4 text-center"></i>Dashboard</a>
         <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-mist"><i
-                class="fa-solid fa-users w-4 text-center"></i>Employees</a>
+                class="fa-solid fa-industry w-4 text-center"></i>Equipment</a>
         <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-mist"><i
-                class="fa-solid fa-clock w-4 text-center"></i>Attendance</a>
-        <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-mist"><i
-                class="fa-solid fa-sack-dollar w-4 text-center"></i>Payroll</a>
+                class="fa-solid fa-clipboard-check w-4 text-center"></i>Inspections</a>
         <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-mist"><i
                 class="fa-solid fa-chart-line w-4 text-center"></i>Reports</a>
+        <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-mist"><i
+                class="fa-solid fa-database w-4 text-center"></i>Master Data</a>
         <p class="pt-4 pb-1 px-3 text-[10px] uppercase tracking-wide text-mist/60">Other</p>
         <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2 text-mist"><i
-                class="fa-solid fa-gear w-4 text-center"></i>Company settings</a>
+                class="fa-solid fa-gear w-4 text-center"></i>System settings</a>
     </nav>
 </aside>

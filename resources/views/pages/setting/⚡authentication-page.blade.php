@@ -146,7 +146,7 @@ new class extends Component {
     <div id="settings-panel-authentication" class="settings-panel">
         <div>
             <p class="text-sm font-semibold text-ink">Authentication</p>
-            <p class="text-xs text-mist mt-0.5">Choose how employees can sign in to Anchor HR</p>
+            <p class="text-xs text-mist mt-0.5">Choose how users can sign in to Inspection Report</p>
         </div>
 
         <!-- session error and success -->
